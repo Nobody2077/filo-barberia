@@ -1,0 +1,8 @@
+# Privado
+NOTAS_PRIVADAS.md
+# Se regenera con los scripts de blender/
+blender/pruebas/
+*.blend
+*.blend1
+__pycache__/
+node_modules/

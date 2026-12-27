@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FILO · Barbería</title>
+<meta name="description" content="Corte, perfilado y afeitado a navaja. Elige servicio, día y hora, y reserva por WhatsApp.">
+<meta name="theme-color" content="#120a09">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/maquina-rojo.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+</head>
+<body data-color="rojo">
+<a class="saltar" href="#reserva">Ir a la reserva</a>
+<header class="barra">
+  <a class="logo" href="#inicio" aria-label="FILO, inicio">FILO</a>
+  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#precios">Precios</a></nav>
+  <a class="boton chico" href="#reserva">Reservar</a>
+</header>
+
+<main>
+  <section class="pista" id="inicio">
+    <div class="escena">
+      <div class="resplandor"></div>
+      <p class="palabra" aria-hidden="true">FILO</p>
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <img class="respaldo" id="respaldo" src="img/maquina-rojo.webp" width="1200" height="1800" alt="Máquina de cortar cabello FILO, roja, con un poste de barbero en el frente">
+      <div class="frente">
+        <div class="lema">
+          <h1>Sales <br>mejor de lo <br>que entraste.</h1>
+          <a class="boton" href="#reserva">Reservar mi corte</a>
+        </div>
+        <fieldset class="colores">
+          <legend>Color</legend>
+          <label><input type="radio" name="color" value="rojo" checked><span style="--c:#c3201b"></span><b>Rojo</b></label>
+          <label><input type="radio" name="color" value="crema"><span style="--c:#dfcfae"></span><b>Crema</b></label>
+          <label><input type="radio" name="color" value="azul"><span style="--c:#1d4699"></span><b>Azul</b></label>
+        </fieldset>
+      </div>
+      <div class="macro">
+        <h2>El degradado,<br>sin escalones.</h2>
+        <p>Empezamos al ras y subimos milímetro a milímetro. Te mostramos la nuca en el espejo antes de cobrarte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="vitrina">
+      <canvas id="trio" aria-hidden="true"></canvas>
+      <div class="trio-img" id="trio-img">
+        <img src="img/patillera-crema.webp" alt="Patillera crema" loading="lazy" width="1200" height="1800">
+        <img src="img/maquina-rojo.webp" alt="Máquina roja" loading="lazy" width="1200" height="1800">
+        <img src="img/navaja-azul.webp" alt="Navaja con mango azul" loading="lazy" width="1200" height="1800">
+      </div>
+    </div>
+    <div class="ficha">
+      <h2>Cada herramienta,<br>un servicio.</h2>
+      <div class="pestanas" role="tablist" aria-label="Servicios">
+        <button role="tab" id="t-corte" aria-controls="panel" aria-selected="true" data-s="corte">Corte</button>
+        <button role="tab" id="t-perfilado" aria-controls="panel" aria-selected="false" tabindex="-1" data-s="perfilado">Perfilado</button>
+        <button role="tab" id="t-afeitado" aria-controls="panel" aria-selected="false" tabindex="-1" data-s="afeitado">Afeitado</button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel" aria-labelledby="t-corte">
+        <p id="p-texto"></p>
+        <dl><div><dt>Herramienta</dt><dd id="p-util"></dd></div><div><dt>Duración</dt><dd id="p-dura"></dd></div><div><dt>Incluye</dt><dd id="p-incl"></dd></div></dl>
+        <p class="precio"><span id="p-precio"></span> Bs</p>
+        <a class="boton" id="p-ir" href="#reserva">Reservar corte</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tajo" id="precios">
+    <div class="tajo-fijo">
+      <div class="carta">
+        <h2>Precios claros.</h2>
+        <ul id="carta"></ul>
+        <p>Atendemos de lunes a sábado, de 10:00 a 20:00.</p>
+      </div>
+      <div class="hoja a" aria-hidden="true"><p>De un solo<br>tajo.</p></div>
+      <div class="hoja b" aria-hidden="true"><p>De un solo<br>tajo.</p></div>
+      <div class="linea" aria-hidden="true"></div>
+      <img class="navaja" src="img/navaja-azul.webp" alt="" width="1200" height="1800" loading="lazy">
+    </div>
+  </section>
+
+  <section class="reserva" id="reserva">
+    <div class="poste" aria-hidden="true"></div>
+    <form id="form">
+      <h2>Tu silla te espera.</h2>
+      <fieldset><legend>Servicio</legend><div class="fichas" id="f-serv"></div></fieldset>
+      <fieldset><legend>Día</legend><div class="fichas" id="f-dia"></div></fieldset>
+      <fieldset><legend>Hora</legend><div class="fichas" id="f-hora"></div></fieldset>
+      <div class="cierre">
+        <p id="resumen" aria-live="polite"></p>
+        <button class="boton grande" type="submit">Enviar por WhatsApp</button>
+      </div>
+    </form>
+  </section>
+</main>
+<footer><p class="logo">FILO</p><p>Marca inventada · demo de portafolio</p></footer>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
