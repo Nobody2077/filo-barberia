@@ -8,7 +8,7 @@ s.listen(0, async () => {
   const b = await chromium.launch({ channel: 'msedge', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(op.includes('sin3d') ? ['--disable-webgl', '--disable-3d-apis'] : [])] });
   const p = await b.newPage({ viewport: { width: +w, height: +h }, hasTouch: +w < 800, isMobile: +w < 800, reducedMotion: op.includes('quieto') ? 'reduce' : 'no-preference' });
   p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall/.test(m.text()) && console.log(n, m.type(), m.text().slice(0, 300))); p.on('pageerror', e => console.log(n, 'ERROR', e.message));
-  await p.goto(`http://127.0.0.1:${s.address().port}/`); await p.waitForTimeout(4500);
+  await p.goto(process.env.WEB || `http://127.0.0.1:${s.address().port}/`); await p.waitForTimeout(4500);
   if (!op.includes('sin3d')) await p.waitForSelector('body.listo', { timeout: 15000 }).catch(() => console.log(n, 'nunca quedó listo'));
   const foto = async (k, y) => { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(1300); await p.screenshot({ path: `${sal}/${n}-${k}.png` }); };
   const t = await p.evaluate(() => Object.fromEntries(['.pista', '.servicios', '.tajo', '.reserva'].map(q => { const e = document.querySelector(q); return [q, [e.getBoundingClientRect().top + scrollY, e.offsetHeight]]; })));

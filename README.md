@@ -1,5 +1,7 @@
 # FILO · Barbería
 
+**[Ver la demo en vivo →](https://nobody2077.github.io/filo-barberia/)**
+
 Página de portafolio para una barbería **inventada**. Las herramientas parecen 3D, giran la luz con el puntero y la pantalla se parte con una navaja para mostrar los precios.
 
 ![La página en computadora: portada, primer plano, servicios, tajo, precios y reserva](docs/capturas/pc.jpg)
